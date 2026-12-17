@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The menu for Half Past Coffee, a made-up neighborhood coffee shop.">
+  <title>Half Past Coffee | Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <!-- GRIDDED NAV -->
+    <nav class="nav-grid" aria-label="Main">
+      <a class="logo" href="#top">Half Past</a>
+      <a href="#menu">Menu</a>
+      <a href="#favorites">Favorites</a>
+      <a href="#build">Build</a>
+      <a href="#bakery">Bakery</a>
+      <button id="theme-button" class="button" type="button">Evening mode</button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div>
+        <h1>Half Past Coffee</h1>
+        <p class="lead">Open at half past six. Espresso, slow brews and warm pastries until half past eight.</p>
+        <a class="button" href="#menu">See the menu</a>
+      </div>
+      <img src="images/storefront.svg" width="600" height="450" alt="Illustration of a coffee shop with a striped awning and a clock showing half past six">
+    </section>
+
+    <!-- TAB SECTION + DAIRY-FREE FILTER -->
+    <section id="menu" class="menu-board">
+      <h2>The menu</h2>
+
+      <div class="menu-controls">
+        <div class="tabs" aria-label="Choose a menu">
+          <button class="tab active" type="button" data-panel="hot" aria-pressed="true">Hot</button>
+          <button class="tab" type="button" data-panel="iced" aria-pressed="false">Iced</button>
+          <button class="tab" type="button" data-panel="food" aria-pressed="false">Food</button>
+        </div>
+        <label><input type="checkbox" id="dairy-filter"> Dairy-free only</label>
+      </div>
+
+      <ul id="hot" class="menu-list">
+        <li data-dairy="no"><h3>Drip coffee</h3><span class="price">$3.00</span><p>Medium roast, brewed every half hour</p></li>
+        <li data-dairy="no"><h3>Americano</h3><span class="price">$3.50</span><p>Two shots and hot water</p></li>
+        <li data-dairy="yes"><h3>Cappuccino</h3><span class="price">$4.50</span><p>Espresso under a thick cap of foam</p></li>
+        <li data-dairy="yes"><h3>Vanilla latte</h3><span class="price">$5.00</span><p>House vanilla syrup, steamed milk</p></li>
+        <li data-dairy="yes"><h3>Hot chocolate</h3><span class="price">$4.25</span><p>Dark chocolate melted into whole milk</p></li>
+        <li data-dairy="no"><h3>Mint tea</h3><span class="price">$3.25</span><p>Fresh mint leaves, honey on the side</p></li>
+      </ul>
+
+      <ul id="iced" class="menu-list" hidden>
+        <li data-dairy="no"><h3>Cold brew</h3><span class="price">$4.25</span><p>Steeped for eighteen hours</p></li>
+        <li data-dairy="yes"><h3>Iced caramel latte</h3><span class="price">$5.50</span><p>Espresso, cold milk, burnt caramel</p></li>
+        <li data-dairy="no"><h3>Iced oat matcha</h3><span class="price">$5.75</span><p>Whisked matcha over oat milk</p></li>
+        <li data-dairy="no"><h3>Espresso tonic</h3><span class="price">$5.00</span><p>Tonic water, orange peel, two shots</p></li>
+        <li data-dairy="no"><h3>Hibiscus lemonade</h3><span class="price">$4.00</span><p>Tart, pink and caffeine-free</p></li>
+        <li data-dairy="yes"><h3>Iced mocha</h3><span class="price">$5.50</span><p>Chocolate, espresso, cold milk</p></li>
+      </ul>
+
+      <ul id="food" class="menu-list" hidden>
+        <li data-dairy="no"><h3>Avocado toast</h3><span class="price">$8.00</span><p>Sourdough, lime, chili flakes</p></li>
+        <li data-dairy="yes"><h3>Egg and cheddar roll</h3><span class="price">$7.00</span><p>Soft egg on a toasted bun</p></li>
+        <li data-dairy="yes"><h3>Yogurt and granola</h3><span class="price">$6.50</span><p>Honey and whatever fruit is ripe</p></li>
+        <li data-dairy="no"><h3>Peanut butter oats</h3><span class="price">$6.00</span><p>Made with oat milk, topped with banana</p></li>
+      </ul>
+    </section>
+
+    <!-- GRIDDED SECTION 1 -->
+    <section id="favorites">
+      <h2>Regulars' favorites</h2>
+      <div class="favorites-grid">
+        <article class="card">
+          <img src="images/cappuccino.svg" width="600" height="450" alt="Illustration of a cappuccino in a red cup on a saucer">
+          <h3>Cappuccino</h3>
+          <p>Our first order of the day, most days.</p>
+        </article>
+        <article class="card">
+          <img src="images/iced-latte.svg" width="600" height="450" alt="Illustration of a layered iced caramel latte with a straw">
+          <h3>Iced caramel latte</h3>
+          <p>Stir it, or drink it layer by layer.</p>
+        </article>
+        <article class="card">
+          <img src="images/matcha.svg" width="600" height="450" alt="Illustration of an iced green matcha with a straw">
+          <h3>Iced oat matcha</h3>
+          <p>Grassy, creamy and not too sweet.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DRINK BUILDER -->
+    <section id="build" class="builder">
+      <h2>Build a drink</h2>
+      <form id="drink-form">
+        <label for="base">Drink</label>
+        <select id="base">
+          <option value="3.00">Drip coffee</option>
+          <option value="4.50" selected>Latte</option>
+          <option value="4.25">Cold brew</option>
+          <option value="5.00">Matcha</option>
+        </select>
+
+        <label for="size">Size</label>
+        <select id="size">
+          <option value="0">Small</option>
+          <option value="0.75">Medium</option>
+          <option value="1.50">Large</option>
+        </select>
+
+        <fieldset>
+          <legend>Extras</legend>
+          <label><input type="checkbox" class="extra" value="1.00"> Extra shot, $1.00</label>
+          <label><input type="checkbox" class="extra" value="0.75"> Oat milk, $0.75</label>
+          <label><input type="checkbox" class="extra" value="0.50"> Vanilla syrup, $0.50</label>
+        </fieldset>
+      </form>
+      <p class="total" aria-live="polite">Your drink: <strong id="total">$4.50</strong></p>
+    </section>
+
+    <!-- GRIDDED SECTION 2 -->
+    <section id="bakery">
+      <h2>From the bakery</h2>
+      <div class="bakery-grid">
+        <figure>
+          <img src="images/croissant.svg" width="600" height="450" alt="Illustration of a golden croissant on a plate">
+          <figcaption>Butter croissant <span class="price">$4.00</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/cookie.svg" width="600" height="450" alt="Illustration of a chocolate chip cookie on a plate">
+          <figcaption>Chocolate chip cookie <span class="price">$3.50</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Half Past Coffee. Every day, 6:30 am to 8:30 pm.</p>
+    <p>A fictional shop made for a class project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
